@@ -4,21 +4,18 @@
     </x-slot:title>
 
     <div class="max-w-2xl mx-auto">
-        @foreach ($chirps as $chirp)
+        @forelse ($chirps as $chirp)
         <div class="card bg-base-100 shadow mt-8">
-            {{-- <div class="card-body">
-                <div>
-                    <h1 class="text-3xl font-bold">Welcome to Chirper!</h1>
-                    <p class="mt-4 text-base-content/60">This is your brand new Laravel application. Time to make it
-                        sing (or chirp)!</p>
-                </div>
-            </div> --}}
             <div class="card-body">
-                <div class="font-semibold">{{ $chirp['author'] }}</div>
-                <p>{{ $chirp['message'] }}</p>
-                <div class="text-sm text-base-content/60">{{ $chirp['time'] }}</div>
+                <div class="font-semibold">{{ $chirp->user?->name ?? 'Anonymous' }}</div>
+                <p>{{ $chirp->message }}</p>
+                <div class="text-sm text-base-content/60">{{ $chirp->created_at->diffForHumans() }}</div>
             </div>
         </div>
-        @endforeach
+        @empty
+        <p class="text-center text-base-content/60 mt-8">
+            No chirps yet. Be the first to chirp!
+        </p>
+        @endforelse
     </div>
 </x-layout>

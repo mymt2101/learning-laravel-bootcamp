@@ -33,7 +33,21 @@ class ChirpController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // ① 入力チェック
+        $validated = $request->validate([
+            'message' => 'required|string|max:255',
+        ], [
+            'message.required' => '何か書いてから投稿してください',
+            'message.max' => '投稿は255文字以内にしてください',
+    ]);
+
+        // ② 保存
+        Chirp::create([
+            'message' => $validated['message'],
+        ]);
+
+        // ③ トップページに戻る（成功メッセージ付き）
+        return redirect('/')->with('success', '投稿しました！');
     }
 
     /**

@@ -61,24 +61,37 @@ class ChirpController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(Chirp $chirp)
     {
-        //
+        return view('chirps.edit', compact('chirp'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, Chirp $chirp)
     {
-        //
+        // ① 入力チェック
+        $validated = $request->validate([
+            'message' => 'required|string|max:255',
+        ], [
+            'message.required' => '何か書いてから投稿してください',
+            'message.max' => '投稿は255文字以内にしてください',
+        ]);
+
+        // ② 保存
+        $chirp->update($validated);
+
+        // ③ トップページに戻る（成功メッセージ付き）
+        return redirect('/')->with('success', '更新しました！');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(Chirp $chirp)
     {
-        //
+        $chirp->delete();
+        return redirect('/')->with('success', '削除しました！');
     }
 }
